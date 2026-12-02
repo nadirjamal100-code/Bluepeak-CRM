@@ -3,18 +3,32 @@ import { Plus } from './Icons'
 
 export default function Accordion({ items }) {
   const base = useId()
-  const [open, setOpen] = useState(null)
-  const toggle = (i) =>
-    setOpen((current) => (current === i ? null : i))
+  const [openItems, setOpenItems] = useState(() => new Set())
+  const toggle = (i) => {
+    setOpenItems((current) => {
+      const next = new Set(current)
+      if (next.has(i)) next.delete(i)
+      else next.add(i)
+      return next
+    })
+  }
 
   return (
     <div className="accordion">
       {items.map((item, i) => {
-        const isOpen = open === i
+        const isOpen = openItems.has(i)
         const buttonId = `${base}-btn-${i}`
         const panelId = `${base}-panel-${i}`
+        const handleItemClick = (event) => {
+          if (event.target.closest('button, .accordion__panel')) return
+          toggle(i)
+        }
         return (
-          <div className={`accordion__item${isOpen ? ' is-open' : ''}`} key={item.q}>
+          <div
+            className={`accordion__item${isOpen ? ' is-open' : ''}`}
+            key={`${base}-${i}`}
+            onClick={handleItemClick}
+          >
             <h3 className="accordion__heading">
               <button
                 type="button"

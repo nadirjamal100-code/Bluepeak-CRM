@@ -2274,6 +2274,7 @@ h3 {
 }
 .accordion__item {
   border-bottom: 1px solid var(--line);
+  cursor: pointer;
 }
 .accordion__trigger {
   display: flex;
@@ -2307,6 +2308,7 @@ h3 {
   padding: 0 0.25rem 1.5rem;
   color: var(--muted);
   max-width: 70ch;
+  cursor: default;
 }
 
 /* ---------- Contact / copy email ---------- */
