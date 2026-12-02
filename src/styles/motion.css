@@ -171,7 +171,7 @@
   }
 
   /* ----- FAQ answers ease open ----- */
-  .accordion__panel:not([hidden]) {
+  .accordion__item[open] .accordion__panel {
     animation: motion-drop 0.35s var(--ease-out);
   }
 
