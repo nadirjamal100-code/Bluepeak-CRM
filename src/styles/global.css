@@ -492,15 +492,28 @@ h3 {
   display: none;
 }
 .nav__menu-link {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
   padding: 0.6rem 0.5rem;
   color: var(--muted);
   text-decoration: none;
   border-radius: 8px;
 }
+.nav__menu-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  color: var(--brand-violet);
+  filter: drop-shadow(1px 1px 0 rgba(217, 167, 255, 0.9));
+  transition: color 0.25s ease;
+}
 .nav__menu-link:hover {
   color: var(--blue-600);
   background: var(--gradient-soft);
+}
+.nav__menu-link:hover .nav__menu-icon {
+  color: var(--blue-600);
 }
 
 @media (min-width: 1024px) {
@@ -535,7 +548,7 @@ h3 {
     min-height: 44px;
     padding: 0.5rem 0.85rem;
     font-size: 0.95rem;
-    border-radius: 999px;
+    border-radius: 10px;
     transition: background-color 0.2s, color 0.2s;
   }
   .nav__link:hover,
@@ -548,13 +561,65 @@ h3 {
     position: absolute;
     top: calc(100% + 6px);
     left: 0;
-    min-width: 260px;
-    padding: 0.5rem;
-    background: var(--gradient-surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-md);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+    min-width: 520px;
+    padding: 1.35rem 0.85rem 0.85rem;
+    background:
+      radial-gradient(10rem 10rem at 100% 0%, rgba(139, 199, 251, 0.28), transparent 70%),
+      radial-gradient(9rem 8rem at 0% 100%, rgba(217, 167, 255, 0.2), transparent 72%),
+      linear-gradient(145deg, rgba(24, 9, 57, 0.98), rgba(52, 30, 119, 0.98) 56%, rgba(24, 59, 137, 0.98));
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 22px;
+    box-shadow:
+      0 24px 52px rgba(15, 5, 45, 0.42),
+      0 0 0 6px rgba(146, 108, 243, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(22px) saturate(1.25);
   }
+  .nav__menu::after {
+    position: absolute;
+    top: 0.6rem;
+    right: 1.5rem;
+    left: 1.5rem;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #8bc7fb, #d9a7ff, #ff9acb);
+    content: '';
+    opacity: 0.95;
+    box-shadow: 0 0 14px rgba(217, 167, 255, 0.65);
+  }
+  .nav__menu-link {
+    position: relative;
+    z-index: 1;
+    min-height: 64px;
+    padding: 0.8rem 0.75rem;
+    white-space: nowrap;
+    color: rgba(255, 255, 255, 0.88);
+    border: 1px solid transparent;
+    border-radius: 14px;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+  }
+  .nav__menu-icon {
+    color: var(--brand-light-blue);
+  }
+  .nav__menu-link:hover {
+    transform: none;
+    border-color: rgba(255, 255, 255, 0.32);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #FFFFFF;
+    box-shadow: 0 6px 16px rgba(12, 6, 48, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+  .nav__menu-link:hover > span:last-child {
+    background: linear-gradient(90deg, #8bc7fb, #d9a7ff 52%, #ff9acb);
+    background-clip: text;
+    color: transparent;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .nav__menu-link:hover .nav__menu-icon { color: #8bc7fb; }
   /* bridges the gap so hover is not lost between trigger and menu */
   .nav__menu::before {
     content: '';

@@ -8,19 +8,19 @@ export const navItems = [
   {
     label: 'Platform',
     children: [
-      { label: 'Customer records', to: '/platform/customer-records' },
-      { label: 'Sales pipeline', to: '/platform/sales-pipeline' },
-      { label: 'Follow-up planner', to: '/platform/follow-up-planner' },
-      { label: 'CRM insights', to: '/platform/crm-insights' },
+      { label: 'Customer records', to: '/platform/customer-records', icon: 'layers' },
+      { label: 'Sales pipeline', to: '/platform/sales-pipeline', icon: 'chart' },
+      { label: 'Follow-up planner', to: '/platform/follow-up-planner', icon: 'headset' },
+      { label: 'CRM insights', to: '/platform/crm-insights', icon: 'wallet' },
     ],
   },
   {
     label: 'Solutions',
     children: [
-      { label: 'Sales teams', to: '/solutions/sales-teams' },
-      { label: 'Consultancies', to: '/solutions/consultancies' },
-      { label: 'Creative agencies', to: '/solutions/creative-agencies' },
-      { label: 'Service businesses', to: '/solutions/service-businesses' },
+      { label: 'Sales teams', to: '/solutions/sales-teams', icon: 'chart' },
+      { label: 'Consultancies', to: '/solutions/consultancies', icon: 'building' },
+      { label: 'Creative agencies', to: '/solutions/creative-agencies', icon: 'layers' },
+      { label: 'Service businesses', to: '/solutions/service-businesses', icon: 'heart' },
     ],
   },
   { label: 'About BluePeak', to: '/about' },

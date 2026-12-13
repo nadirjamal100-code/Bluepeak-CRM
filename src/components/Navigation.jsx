@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, useCallback } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import useOnClickOutside from '../hooks/useOnClickOutside'
-import { Chevron } from './Icons'
+import { Chevron, iconMap } from './Icons'
 
 const canHover = () =>
   typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (min-width: 1024px)').matches
@@ -73,7 +73,15 @@ export default function Navigation({ items, onNavigate }) {
                 {item.children.map((child) => (
                   <li key={child.label}>
                     <Link className="nav__menu-link" to={child.to} onClick={handleNavigate}>
-                      {child.label}
+                      {(() => {
+                        const Icon = iconMap[child.icon]
+                        return Icon ? (
+                          <span className="nav__menu-icon" aria-hidden="true">
+                            <Icon size={18} />
+                          </span>
+                        ) : null
+                      })()}
+                      <span>{child.label}</span>
                     </Link>
                   </li>
                 ))}
