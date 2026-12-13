@@ -115,7 +115,7 @@ export default function Blog() {
             </label>
             <label className="ip-filters__select">
               <span className="sr-only">Filter by topic</span>
-              <select value={category} onChange={(event) => { setCategory(event.target.value); setVisibleCount(6) }}>
+              <select name="topic" value={category} onChange={(event) => chooseCategory(event.target.value)}>
                 {categories.map((item) => <option key={item}>{item}</option>)}
               </select>
             </label>

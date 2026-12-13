@@ -125,6 +125,10 @@
 .ip-hero__aside {
   min-width: 0;
 }
+.ip-hero__aside {
+  position: relative;
+  z-index: 3;
+}
 
 .ip-hero__crumbs {
   display: flex;
@@ -636,6 +640,7 @@
   border-radius: 12px;
   background: transparent;
   color: #fff;
+  cursor: pointer;
   font-weight: 550;
   text-align: left;
   transition: background 0.2s, color 0.2s, border-color 0.2s;
