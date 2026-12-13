@@ -563,9 +563,9 @@ h3 {
     left: 0;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.55rem;
-    min-width: 520px;
-    padding: 1.35rem 0.85rem 0.85rem;
+    gap: 0.3rem;
+    min-width: 480px;
+    padding: 1.1rem 0.7rem 0.65rem;
     background:
       radial-gradient(10rem 10rem at 100% 0%, rgba(139, 199, 251, 0.28), transparent 70%),
       radial-gradient(9rem 8rem at 0% 100%, rgba(217, 167, 255, 0.2), transparent 72%),
@@ -593,8 +593,8 @@ h3 {
   .nav__menu-link {
     position: relative;
     z-index: 1;
-    min-height: 64px;
-    padding: 0.8rem 0.75rem;
+    min-height: 50px;
+    padding: 0.55rem 0.65rem;
     white-space: nowrap;
     color: rgba(255, 255, 255, 0.88);
     border: 1px solid transparent;
@@ -606,11 +606,13 @@ h3 {
   }
   .nav__menu-link:hover {
     transform: none;
-    border-color: rgba(255, 255, 255, 0.32);
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.1);
+    border-color: transparent;
+    background: transparent;
     color: #FFFFFF;
-    box-shadow: 0 6px 16px rgba(12, 6, 48, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+  .nav__menu-link > span:last-child {
+    text-transform: capitalize;
+    letter-spacing: 0.01em;
   }
   .nav__menu-link:hover > span:last-child {
     background: linear-gradient(90deg, #8bc7fb, #d9a7ff 52%, #ff9acb);
